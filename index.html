@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario de Alimentos</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Manejo de productos</p>
+        <h1>Inventario de Alimentos</h1>
+      </div>
+      <button id="exitButton" class="button button--danger" type="button">Salir</button>
+    </header>
+
+    <section id="message" class="message" aria-live="polite"></section>
+
+    <section class="layout">
+      <form id="productForm" class="panel">
+        <h2 id="formTitle">Agregar producto</h2>
+
+        <input type="hidden" id="editingIndex">
+
+        <label>
+          Nombre
+          <input id="name" type="text" placeholder="Ej: Arroz" required>
+        </label>
+
+        <label>
+          Categoria
+          <input id="category" type="text" placeholder="Ej: Granos" required>
+        </label>
+
+        <label>
+          Precio
+          <input id="price" type="number" min="0" step="0.01" placeholder="Ej: 4500" required>
+        </label>
+
+        <label>
+          Cantidad
+          <input id="quantity" type="number" min="1" step="1" placeholder="Ej: 10" required>
+        </label>
+
+        <label>
+          Marca
+          <input id="brand" type="text" placeholder="Ej: Diana" required>
+        </label>
+
+        <div class="actions">
+          <button id="saveButton" class="button" type="submit">Guardar</button>
+          <button id="cancelButton" class="button button--ghost" type="button">Cancelar</button>
+        </div>
+      </form>
+
+      <section class="panel">
+        <h2>Buscar y filtrar</h2>
+
+        <label>
+          Buscar por nombre
+          <input id="searchName" type="text" placeholder="Ej: leche">
+        </label>
+
+        <div class="prices">
+          <label>
+            Precio minimo
+            <input id="minPrice" type="number" min="0" step="0.01">
+          </label>
+
+          <label>
+            Precio maximo
+            <input id="maxPrice" type="number" min="0" step="0.01">
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="filterButton" class="button" type="button">Filtrar</button>
+          <button id="clearFilterButton" class="button button--ghost" type="button">Limpiar</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-header">
+        <h2>Productos</h2>
+        <button id="reportButton" class="button button--secondary" type="button">Crear reporte</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Categoria</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>Marca</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="report" class="panel report" hidden>
+      <h2>Reporte de inventario</h2>
+      <p id="reportDate"></p>
+      <div id="reportContent"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
